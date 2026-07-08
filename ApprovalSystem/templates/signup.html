@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><title>Registration Portal</title></head>
+<body style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f6f9; color: #333; margin: 80px auto; max-width: 450px; padding: 30px; border: 1px solid #ddd; background: #fff; border-radius: 8px;">
+    <h2 style="text-align: center; color: #2c3e50;">Registration Portal</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                {% if category == 'success' %}
+                    <p style="color: #155724; background: #d4edda; border: 1px solid #c3e6cb; padding: 10px; border-radius: 4px; text-align: center;">{{ message }}</p>
+                {% else %}
+                    <p style="color: #c0392b; background: #f9d6d2; border: 1px solid #faebcc; padding: 10px; border-radius: 4px; text-align: center;">{{ message }}</p>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+        <label style="font-weight: bold; display: block; margin-bottom: 5px;">Username</label>
+        <input type="email" name="username" placeholder="name@example.com" required style="width: 100%; padding: 10px; box-sizing: border-box; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px;"><br>
+
+        <label style="font-weight: bold; display: block; margin-bottom: 5px;">Password</label>
+        <input type="password" name="password" required style="width: 100%; padding: 10px; box-sizing: border-box; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px;"><br>
+
+        <label style="font-weight: bold; display: block; margin-bottom: 5px;">Select Role</label>
+        <select name="role" required style="width: 100%; padding: 10px; box-sizing: border-box; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 4px; background: #fff;">
+            {% for role in roles %}
+                <option value="{{ role }}">{{ role }}</option>
+            {% endfor %}
+        </select><br>
+
+        <button type="submit" style="width: 100%; padding: 12px; font-weight: bold; background: #27ae60; color: #fff; border: none; border-radius: 4px; cursor: pointer; margin-bottom: 15px;">Register</button>
+    </form>
+
+    <div style="text-align: center; margin-top: 15px;">
+        <p>Already have an account? <a href="/login" style="color: #2980b9; font-weight: bold; text-decoration: none;">Log in here</a></p>
+    </div>
+</body>
+</html>
